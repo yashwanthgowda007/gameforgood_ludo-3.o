@@ -1,8 +1,12 @@
 # Ludo 3.0
 
+[**Play Ludo 3.0 live**](https://yashwanthgowda007.github.io/gameforgood_ludo-3.o/)
+
+On GitHub Pages, choose **Continue as Guest** to play against bots or use **Pass & Play** on one device. The demo stores profiles and match saves in the browser and runs the Game Master in Local Fallback mode. Use the local server setup below for online rooms, ranked play, SQLite profiles, and Intel OpenVINO inference.
+
 Play in a 3D game lounge with four animated animal players. Sign in, create an account, or continue as a guest to open the game lobby. Choose quick matchmaking, private rooms, solo bots or pass and play. Quick matchmaking starts after all seats for the selected format fill. Use the match menu to resume, restart, adjust settings or return to the lobby. Online turns continue while the menu is open.
 
-The default mock authentication stores demo accounts and the active account or guest profile in the browser. Use a demo password. To use the bundled server account provider, set `VITE_LUDO_AUTH_PROVIDER=api` before running Vite or building for production. The server stores those accounts and sessions in `.ludo3-accounts.sqlite` in its user's home directory. Set `LUDO_ACCOUNTS_DB` to select another path and use HTTPS when hosting sign-in outside localhost. Saved offline matches, cosmetics and the existing ranked identity remain tied to the browser.
+The [FastAPI service](README_OPENVINO.md) stores accounts, guest profiles, room and dice selections, and match rewards in `ludo3.db` when running locally. Set `LUDO_DATABASE` to use a different database path. When the service is unavailable, browser profiles use local storage. Use a demo password for browser-only accounts.
 
 ## Run locally
 
@@ -66,7 +70,9 @@ The event ticker and telemetry share a compact strip above the 3D viewport. The 
 
 ## Checks
 
-Run `npm run build`, `npm run typecheck` and `npm run lint` to check the production bundle, JavaScript types and lint rules. Run `npm test` for rules, physics, lifecycle and multiplayer regressions. The multiplayer tests start their own temporary servers.
+Run `npm run build` or `npm run build:pages` to check the relevant production bundle. Run `npm run typecheck`, `npm run lint` and `npm test` for JavaScript checks and rules, physics, lifecycle and multiplayer regressions. The multiplayer tests start their own temporary servers.
+
+The [Pages workflow](.github/workflows/pages.yml) runs these checks and publishes the browser demo on pushes to `main`. Set **Settings → Pages → Source** to **GitHub Actions** when setting up the repository.
 
 With the development server running and Playwright Chromium installed, `npx playwright test test/browser` runs the six-face presentation check and a complete match from guest login through rematch and exit. The full-match test can also target a production preview using `LUDO_TEST_URL`. It supplies offline face values to reproduce the capture and exact finishes, advances the browser clock, and reads the live die pose without changing match state.
 

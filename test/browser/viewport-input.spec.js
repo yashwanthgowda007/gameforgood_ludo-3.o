@@ -54,7 +54,7 @@ for (const mobile of [false, true]) {
           return [bounds.left + (pos.x + 1) * bounds.width / 2, bounds.top + (1 - pos.y) * bounds.height / 2]
         }
       })
-      await page.route('**/api/ludo-director', route => route.fulfill({ json: {
+      await page.route('**/api/ludo-director*', route => route.fulfill({ json: {
         event_type: 'BOUNTY_RING', target_player: 'Red', target_tile_index: 19, duration_turns: 2,
         headline: 'Claim the Bounty Ring', commentary: 'Red leads from tile 19.',
         ai_reasoning: 'The leading pawn is in play.', intel_device: 'CPU', inference_ms: 110,

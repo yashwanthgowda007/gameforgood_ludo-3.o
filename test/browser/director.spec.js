@@ -20,7 +20,7 @@ test(`${scenario} telemetry and event banner recover on restart`, async ({ page 
   test.setTimeout(120_000)
   await page.addInitScript(() => { localStorage.graphicsQuality = 'low' })
   let capturedBoard
-  await page.route('**/api/ludo-director', async route => {
+  await page.route('**/api/ludo-director*', async route => {
     capturedBoard = route.request().postDataJSON()
     if (live || offline) return route.continue()
     if (scenario === 'Unavailable') return route.fulfill({ status: 503, json: {} })

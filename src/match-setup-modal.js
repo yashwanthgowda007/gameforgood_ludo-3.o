@@ -1,6 +1,7 @@
 import { formats, names, seatsFor } from './rules.js'
 
 const cornerOptions = { 0: 'Red', 1: 'Green', 2: 'Yellow', 3: 'Blue' }
+const hostedDemo = import.meta.env.MODE === 'pages'
 
 export function createMatchSetupModal({
   content,
@@ -24,6 +25,7 @@ export function createMatchSetupModal({
   }
 
   function showModes(code = '', tab = code ? 'private' : 'offline') {
+    if (hostedDemo) tab = 'offline'
     const offline = tab === 'offline',
       ranked = tab === 'ranked'
     const saved = readSave()
@@ -34,12 +36,12 @@ export function createMatchSetupModal({
       'friends',
       'Game modes',
       `
-      <div class="tabs">${Object.entries(tabs)
+      ${hostedDemo ? '' : `<div class="tabs">${Object.entries(tabs)
         .map(
           ([id, label]) =>
             '<button data-tab="' + id + '" aria-pressed="' + (tab === id) + '">' + label + '</button>',
         )
-        .join('')}</div>
+        .join('')}</div>`}
       ${roomPicker()}
       ${offline ? '' : '<label>Your name<input id="name" autocomplete="nickname" placeholder="Player" maxlength="12"></label>'}
       ${

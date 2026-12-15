@@ -4,6 +4,7 @@ import { index } from './track.js'
 export const DIRECTOR_TIMEOUT_MS = 2500
 
 export async function requestDirector(snapshot, signal, matchId) {
+  if (import.meta.env.MODE === 'pages') return null
   try {
     const query = matchId ? '?match_id=' + encodeURIComponent(matchId) : ''
     const response = await fetch('/api/ludo-director' + query, {

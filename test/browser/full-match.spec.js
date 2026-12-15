@@ -51,7 +51,7 @@ test('fresh match through capture, four exact finishes, rematch and exit', async
   const save = () => page.evaluate(() => JSON.parse(localStorage.getItem('ludoSave')))
   expect(await screen()).toBe('login')
   await click('#guest-entry')
-  expect(await screen()).toBe('home')
+  await expect(page.locator('body')).toHaveAttribute('data-screen', 'home')
   await click('[data-action="pass"]')
   expect(await screen()).toBe('setup')
   await page.locator('[name=director]').selectOption('off')

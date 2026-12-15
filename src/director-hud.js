@@ -10,6 +10,7 @@ export function directorHud(root) {
   const pill = root.querySelector('#director-telemetry')
   const status = pill.querySelector('span')
   const guide = pill.querySelector('small')
+  const hostedDemo = import.meta.env.MODE === 'pages'
   let timer, fadeTimer, ready = false, inLog = false
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -55,7 +56,7 @@ export function directorHud(root) {
       showTelemetry()
       hideBanner()
       log.disabled = true
-      status.textContent = 'Awaiting inference'
+      status.textContent = hostedDemo ? 'Local Fallback' : 'Awaiting inference'
       guide.hidden = true
     },
     enable() {
@@ -67,7 +68,7 @@ export function directorHud(root) {
     showTelemetry,
     report(result) {
       status.textContent = result ? `${result.device} · ${result.latency} ms` : 'Local Fallback'
-      guide.hidden = Boolean(result)
+      guide.hidden = hostedDemo || Boolean(result)
     },
     announce(proposal, local) {
       hideBanner()

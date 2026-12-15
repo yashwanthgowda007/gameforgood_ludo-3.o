@@ -14,6 +14,8 @@ import {
   playerNamePattern,
 } from './screen-ui.js'
 
+const hostedDemo = import.meta.env.MODE === 'pages'
+
 export function createHomeLobby({ root, table, authService, onUpgrade, onSignOut }) {
   let account = null
 
@@ -178,7 +180,7 @@ export function createHomeLobby({ root, table, authService, onUpgrade, onSignOut
 
   function render() {
     const guest = account.kind === 'guest'
-    const code = inviteCode()
+    const code = hostedDemo ? '' : inviteCode()
     const saved = table.readSave()
     const progress = snapshot()
     const resume = table.active || saved
@@ -227,8 +229,8 @@ export function createHomeLobby({ root, table, authService, onUpgrade, onSignOut
           <p class="lobby-error" id="lobby-error" role="alert" hidden></p>
         </section>
         <section class="lobby-modes" aria-label="Game modes">
-          ${modeCard('quick', 'Dices', 'Play Online', 'Classic, Quick or 2v2')}
-          ${modeCard('private', 'Users', 'Play with Friends', 'Create or join a private room')}
+          ${hostedDemo ? '' : modeCard('quick', 'Dices', 'Play Online', 'Classic, Quick or 2v2')}
+          ${hostedDemo ? '' : modeCard('private', 'Users', 'Play with Friends', 'Create or join a private room')}
           ${modeCard('solo', 'Gamepad2', 'Vs. AI Bots', 'Practice solo at your pace')}
           ${modeCard('pass', 'House', 'Pass & Play', 'Share one device with 2–4 players')}
         </section>

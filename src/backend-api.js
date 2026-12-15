@@ -4,6 +4,7 @@ export class BackendUnavailable extends Error {}
 
 /** @param {{ method?: string, data?: unknown, token?: string, timeout?: number }} [options] */
 export async function backend(path, options = {}) {
+  if (import.meta.env.MODE === 'pages') throw new BackendUnavailable('Using browser profiles on GitHub Pages')
   const { method = 'GET', data, token, timeout = 2200 } = options
   let response
   try {
