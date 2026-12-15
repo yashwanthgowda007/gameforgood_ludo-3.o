@@ -1,0 +1,12 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.verification/
+.venv-openvino/
+__pycache__/
+/ai_director/models/
+/ludo3.db
+/ludo3.db-*
+
+/MyGame/

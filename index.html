@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#19263c" />
+    <title>Ludo 3.0 • Game Lounge</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>"
+    />
+  </head>
+  <body data-screen="login">
+    <canvas id="scene" aria-label="3D Ludo board"></canvas>
+    <div id="vignette"></div>
+    <div id="table-ui" inert>
+    <div id="tags"></div>
+    <header>
+      <h1 aria-label="Ludo 3.0"><span>L</span><span>U</span><span>D</span><span>O</span><b>3.0</b></h1>
+      <nav>
+        <button id="home" aria-label="Menu / Pause" title="Match menu"><i data-icon="Menu"></i></button>
+        <button id="friends" aria-label="Game modes and friends" title="Game modes and friends">
+          <i data-icon="Users"></i><span>Game modes</span>
+        </button>
+        <button id="sound" aria-label="Mute sound" title="Mute sound">
+          <i data-icon="Volume2"></i>
+        </button>
+        <button id="settings" aria-label="Settings" title="Settings">
+          <i data-icon="Settings"></i>
+        </button>
+      </nav>
+    </header>
+    <div id="controls">
+      <nav>
+        <button
+          id="smile"
+          aria-label="Reactions"
+          title="Emotes (E)"
+          aria-controls="emotes"
+          aria-expanded="false"
+        >
+          <i data-icon="Smile"></i>
+        </button>
+        <button id="chat" aria-label="Quick chat and voice" title="Quick chat and voice">
+          <i data-icon="MessageCircle"></i>
+        </button>
+        <button id="history" aria-label="Match history" title="Match history">
+          <i data-icon="ScrollText"></i>
+        </button>
+      </nav>
+      <div id="action" aria-live="polite">
+        <div id="stack-choices" role="group" aria-label="Choose a stacked pawn" hidden></div>
+        <div id="status">Your turn</div>
+        <span id="deadline" hidden></span>
+        <button id="roll" class="gold">
+          <span class="diceIcon">⚄</span><span id="prompt">Roll Dice</span>
+        </button>
+      </div>
+      <nav>
+        <button id="camera" aria-label="Change camera" title="Change camera">
+          <i data-icon="Camera"></i>
+          <span class="camera-mode"></span>
+        </button>
+        <button id="help" aria-label="How to play" title="How to play">
+          <i data-icon="CircleHelp"></i>
+        </button>
+      </nav>
+    </div>
+    <div id="emote-dismiss" aria-hidden="true" hidden></div>
+    <div id="director-hud" hidden>
+      <aside id="director-telemetry" aria-label="Intel OpenVINO telemetry" hidden>
+        <b>Intel® OpenVINO™</b><span role="status">Awaiting inference</span>
+        <small hidden>Start OpenVINO server for Intel NPU/GPU/CPU</small>
+      </aside>
+      <button id="director-log" type="button" aria-label="AI Log" title="AI Log" aria-controls="game-master-event" aria-pressed="false" disabled>
+        <i data-icon="ScrollText" aria-hidden="true"></i>
+      </button>
+      <section id="game-master-event" aria-label="Board event" hidden>
+        <div role="status"><strong></strong><p tabindex="0"></p></div>
+        <details><summary title="Why AI chose this">Why AI?</summary><p tabindex="0"></p></details>
+        <button id="director-dismiss" type="button" aria-label="Close event commentary">×</button>
+      </section>
+    </div>
+    <div id="emotes" role="group" aria-label="Emotes" hidden></div>
+    </div>
+    <main id="entrance" aria-label="Ludo 3.0"></main>
+    <div role="status" id="toast" hidden></div>
+    <dialog id="dialog">
+      <button id="close" aria-label="Close"><i data-icon="X"></i></button>
+      <div id="content"></div>
+    </dialog>
+    <script type="module" src="/src/entrance.js"></script>
+  </body>
+</html>

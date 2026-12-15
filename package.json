@@ -1,0 +1,39 @@
+{
+  "name": "ludo-3",
+  "version": "1.0.0",
+  "description": "A living 3D woodland Ludo table for one to four players",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc -p jsconfig.json",
+    "lint": "eslint . --max-warnings=0",
+    "dev": "node server.js",
+    "build": "vite build",
+    "start": "node server.js --production",
+    "build:pages": "vite build --mode pages && node scripts/pages-assets.mjs"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "cannon-es": "^0.20.0",
+    "lucide": "^1.91.0",
+    "sirv": "^3.0.2",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.180.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  },
+  "private": true
+}
